@@ -1,0 +1,41 @@
+import discord
+from discord.ext import commands
+
+intents = discord.Intents.default()
+intents.message_content = True
+
+bot = commands.Bot(command_prefix='$', intents=intents)
+
+@bot.event
+async def on_ready():
+    print(f'We have logged in as {bot.user}')
+
+@bot.command()
+async def hello(ctx):
+    await ctx.send(f'Hola, soy un bot {bot.user}!')
+
+@bot.command()
+async def heh(ctx, count_heh = 5):
+    await ctx.send("he" * count_heh)
+
+@bot.command()
+async def ping(ctx):
+    await ctx.send('pong')
+
+@bot.command()
+async def spanish(ctx):
+    await ctx.send('I prefere english')
+
+@bot.command()
+async def time(ctx):
+    await ctx.send('Can you tell me')
+
+@bot.command()
+async def year(ctx):
+    await ctx.send('2026')
+
+@bot.command()
+async def month(ctx):
+    await ctx.send('January')
+
+bot.run("Here has to be the robot's token")
